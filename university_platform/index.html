@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="pt">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Exchange Platform</title>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #A0E7E5 0%, #7dd3d8 100%);
+            min-height: 100%;
+            color: #4C715A;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #F9F9F9;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(76, 113, 90, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #4C715A;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 0;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* TELAS DA APLICAÇÃO */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* TELA DE LOGIN */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .login-form, .register-form {
+            background: #F9F9F9;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(76, 113, 90, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4C715A;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #A0E7E5;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4C715A;
+        }
+
+        .btn {
+            background: #4C715A;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #3a5a45;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #A0E7E5;
+            color: #4C715A;
+        }
+
+        .btn-secondary:hover {
+            background: #7dd3d8;
+        }
+
+        .btn-link {
+            background: none;
+            color: #4C715A;
+            text-decoration: underline;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px;
+        }
+
+        /* TELA PRINCIPAL */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .room-section {
+            background: #F9F9F9;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(76, 113, 90, 0.1);
+        }
+
+        .section-title {
+            color: #4C715A;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* TELA DE VIDEOCONFERÊNCIA */
+        .video-room {
+            background: #F9F9F9;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(76, 113, 90, 0.1);
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #A0E7E5;
+        }
+
+        .room-info h2 {
+            margin: 0;
+            color: #4C715A;
+        }
+
+        .room-info p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #4C715A, #A0E7E5);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .video-label {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            background: #4C715A;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #3a5a45;
+        }
+
+        .control-btn.active {
+            background: #A0E7E5;
+            color: #4C715A;
+        }
+
+        .control-btn.danger {
+            background: #dc3545;
+        }
+
+        .control-btn.danger:hover {
+            background: #c82333;
+        }
+
+        /* CHAT E PARTICIPANTES */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .chat-section {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #A0E7E5;
+            border-radius: 8px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #f0f8ff;
+        }
+
+        .message-header {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .message-text {
+            color: #333;
+        }
+
+        .translation {
+            font-size: 0.8em;
+            color: #666;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #A0E7E5;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .participants-list {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .participant {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .participant-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #4C715A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .participant-info h4 {
+            margin: 0;
+            color: #4C715A;
+            font-size: 0.9rem;
+        }
+
+        .participant-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .status-indicators {
+            margin-left: auto;
+            display: flex;
+            gap: 5px;
+        }
+
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .camera-on { background: #4CAF50; color: white; }
+        .camera-off { background: #f44336; color: white; }
+        .mic-on { background: #2196F3; color: white; }
+        .mic-off { background: #ff9800; color: white; }
+
+        /* NOTIFICAÇÕES */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4C715A;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 300px;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+
+        .notification.success {
+            background: #28a745;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* LOADING */
+        .loading {
+            display: none;
+            text-align: center;
+            color: #4C715A;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .main-content, .bottom-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header">
+    <h1>University Exchange Platform</h1>
+    <p>Conecte-se com estudantes do mundo todo</p>
+   </div><!-- TELA DE CONFIGURAÇÃO INICIAL -->
+   <div class="screen active" id="setup-screen">
+    <div class="login-screen">
+     <div class="login-form">
+      <h2 class="section-title">🚀 Configuração Inicial</h2>
+      <p style="text-align: center; color: #666; margin-bottom: 20px;">Configure o banco de dados para começar a usar a plataforma</p>
+      <form id="setup-form">
+       <div class="form-group"><label for="db-host">Servidor MySQL</label> <input type="text" id="db-host" value="localhost" required>
+       </div>
+       <div class="form-group"><label for="db-name">Nome do Banco de Dados</label> <input type="text" id="db-name" value="university_exchange_platform" required>
+       </div>
+       <div class="form-group"><label for="db-user">Usuário MySQL</label> <input type="text" id="db-user" value="root" required>
+       </div>
+       <div class="form-group"><label for="db-password">Senha MySQL</label> <input type="password" id="db-password" placeholder="Deixe vazio se não houver senha">
+       </div><button type="submit" class="btn">🔧 Instalar e Configurar</button>
+      </form>
+      <div style="margin-top: 15px; padding: 15px; background: #f0f8ff; border-radius: 8px; font-size: 0.9rem;"><strong>📋 O que será criado:</strong><br>
+        • Banco de dados com todas as tabelas<br>
+        • Usuários de exemplo para teste<br>
+        • Configuração automática do sistema
+      </div>
+     </div>
+    </div>
+   </div><!-- TELA DE LOGIN -->
+   <div class="screen" id="login-screen">
+    <div class="login-screen">
+     <div class="login-form">
+      <h2 class="section-title">Entrar na Plataforma</h2>
+      <form id="login-form">
+       <div class="form-group"><label for="login-email">Email</label> <input type="email" id="login-email" required>
+       </div>
+       <div class="form-group"><label for="login-password">Senha</label> <input type="password" id="login-password" required>
+       </div><button type="submit" class="btn">Entrar</button> <button type="button" class="btn-link" onclick="showRegister()">Não tem conta? Registre-se</button>
+      </form>
+     </div>
+    </div>
+   </div><!-- TELA DE REGISTRO -->
+   <div class="screen" id="register-screen">
+    <div class="login-screen">
+     <div class="register-form">
+      <h2 class="section-title">Criar Conta</h2>
+      <form id="register-form">
+       <div class="form-group"><label for="register-name">Nome Completo</label> <input type="text" id="register-name" required>
+       </div>
+       <div class="form-group"><label for="register-email">Email</label> <input type="email" id="register-email" required>
+       </div>
+       <div class="form-group"><label for="register-university">Universidade</label> <input type="text" id="register-university" required>
+       </div>
+       <div class="form-group"><label for="register-language">Idioma Preferido</label> <select id="register-language" required> <option value="pt">Português</option> <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="it">Italiano</option> <option value="zh">中文</option> <option value="ja">日本語</option> </select>
+       </div>
+       <div class="form-group"><label for="register-password">Senha</label> <input type="password" id="register-password" required>
+       </div>
+       <div class="form-group"><label for="register-confirm">Confirmar Senha</label> <input type="password" id="register-confirm" required>
+       </div><button type="submit" class="btn">Criar Conta</button> <button type="button" class="btn-link" onclick="showLogin()">Já tem conta? Faça login</button>
+      </form>
+     </div>
+    </div>
+   </div><!-- TELA PRINCIPAL -->
+   <div class="screen" id="main-screen">
+    <div class="main-content">
+     <div class="room-section">
+      <h2 class="section-title">Criar Sala</h2>
+      <div class="form-group"><label for="room-name">Nome da Sala</label> <input type="text" id="room-name" placeholder="Digite o nome da sala">
+      </div><button id="create-room-btn" class="btn">Criar Sala</button>
+     </div>
+     <div class="room-section">
+      <h2 class="section-title">Entrar em Sala</h2>
+      <div class="form-group"><label for="room-code">Código da Sala</label> <input type="text" id="room-code" placeholder="Digite o código da sala">
+      </div><button id="join-room-btn" class="btn btn-secondary">Entrar na Sala</button>
+     </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;"><button class="btn-link" onclick="logout()">Sair da Conta</button>
+    </div>
+   </div><!-- TELA DE VIDEOCONFERÊNCIA -->
+   <div class="screen" id="video-screen">
+    <div class="video-room">
+     <div class="room-header">
+      <div class="room-info">
+       <h2 id="current-room-name">Sala de Videoconferência</h2>
+       <p>Código: <span id="current-room-code"></span></p>
+      </div><button class="control-btn danger" onclick="leaveRoom()">🚪 Sair da Sala</button>
+     </div>
+     <div class="video-controls"><button class="control-btn active" id="camera-btn" onclick="toggleCamera()">📹 Câmera</button> <button class="control-btn active" id="mic-btn" onclick="toggleMicrophone()">🎤 Microfone</button>
+     </div>
+     <div class="video-grid" id="video-grid"><!-- Vídeos dos participantes serão inseridos aqui -->
+     </div>
+     <div class="bottom-section">
+      <div class="chat-section">
+       <h3 style="margin: 0 0 15px 0; color: #4C715A;">Chat com Tradução</h3>
+       <div class="chat-messages" id="chat-messages"></div>
+       <div class="chat-input-container"><input type="text" class="chat-input" id="chat-input" placeholder="Digite sua mensagem..."> <button class="btn" onclick="sendMessage()" style="width: auto; margin: 0;">Enviar</button>
+       </div>
+      </div>
+      <div class="participants-list">
+       <h3 style="margin: 0 0 15px 0; color: #4C715A;">Participantes</h3>
+       <div id="participants-container"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="loading" id="loading">
+    Processando...
+   </div>
+  </div>
+  <script>
+        // ===== VARIÁVEIS GLOBAIS =====
+        let currentUser = null;
+        let currentRoom = null;
+        let cameraEnabled = true;
+        let micEnabled = true;
+        let localStream = null;
+        let videoElement = null;
+        let chatPollingInterval = null;
+        let participantsPollingInterval = null;
+
+        // ===== CONFIGURAÇÃO DA API =====
+        const API_BASE = 'api.php'; // Arquivo PHP que processará as requisições
+        const INSTALL_API = 'install.php'; // Arquivo de instalação do banco
+
+        // ===== FUNÇÕES DE NAVEGAÇÃO ENTRE TELAS =====
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showLogin() {
+            showScreen('login-screen');
+        }
+
+        function showRegister() {
+            showScreen('register-screen');
+        }
+
+        function showMain() {
+            showScreen('main-screen');
+        }
+
+        function showVideo() {
+            showScreen('video-screen');
+        }
+
+        // ===== FUNÇÕES DE REQUISIÇÃO HTTP =====
+        async function apiRequest(action, data = {}, endpoint = API_BASE) {
+            try {
+                showLoading(true);
+                
+                const formData = new FormData();
+                formData.append('action', action);
+                
+                for (const key in data) {
+                    formData.append(key, data[key]);
+                }
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                showLoading(false);
+                
+                return result;
+            } catch (error) {
+                showLoading(false);
+                console.error('Erro na requisição:', error);
+                showNotification('Erro de conexão com o servidor', 'error');
+                return { success: false, message: 'Erro de conexão' };
+            }
+        }
+
+        // ===== CONFIGURAÇÃO INICIAL =====
+        async function handleSetup(e) {
+            e.preventDefault();
+            
+            const host = document.getElementById('db-host').value;
+            const dbname = document.getElementById('db-name').value;
+            const username = document.getElementById('db-user').value;
+            const password = document.getElementById('db-password').value;
+
+            const result = await apiRequest('install', { host, dbname, username, password }, INSTALL_API);
+            
+            if (result.success) {
+                showNotification('Sistema instalado com sucesso! Faça login com os dados de exemplo.', 'success');
+                showLogin();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        function showSetup() {
+            showScreen('setup-screen');
+        }
+
+        // ===== AUTENTICAÇÃO =====
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const result = await apiRequest('login', { email, password });
+            
+            if (result.success) {
+                currentUser = result.user;
+                showNotification(`Bem-vindo, ${currentUser.name}!`, 'success');
+                showMain();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const university = document.getElementById('register-university').value;
+            const language = document.getElementById('register-language').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+
+            if (password !== confirmPassword) {
+                showNotification('As senhas não coincidem', 'error');
+                return;
+            }
+
+            const result = await apiRequest('register', {
+                name, email, university, language, password
+            });
+            
+            if (result.success) {
+                showNotification('Conta criada com sucesso! Faça login.', 'success');
+                showLogin();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentRoom = null;
+            stopCamera();
+            clearPolling();
+            showLogin();
+            showNotification('Logout realizado com sucesso', 'success');
+        }
+
+        // ===== GERENCIAMENTO DE SALAS =====
+        async function createRoom() {
+            const roomName = document.getElementById('room-name').value;
+            
+            if (!roomName) {
+                showNotification('Digite um nome para a sala', 'error');
+                return;
+            }
+
+            const result = await apiRequest('create_room', {
+                name: roomName,
+                user_id: currentUser.id
+            });
+            
+            if (result.success) {
+                currentRoom = result.room;
+                await enterVideoRoom();
+                showNotification(`Sala "${roomName}" criada com sucesso!`, 'success');
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        async function joinRoom() {
+            const roomCode = document.getElementById('room-code').value;
+            
+            if (!roomCode) {
+                showNotification('Digite o código da sala', 'error');
+                return;
+            }
+
+            const result = await apiRequest('join_room', {
+                room_code: roomCode,
+                user_id: currentUser.id
+            });
+            
+            if (result.success) {
+                currentRoom = result.room;
+                await enterVideoRoom();
+                showNotification(`Entrou na sala "${currentRoom.name}"!`, 'success');
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        async function leaveRoom() {
+            if (!currentRoom) return;
+
+            await apiRequest('leave_room', {
+                room_id: currentRoom.id,
+                user_id: currentUser.id
+            });
+
+            stopCamera();
+            clearPolling();
+            currentRoom = null;
+            showMain();
+            showNotification('Saiu da sala com sucesso', 'success');
+        }
+
+        // ===== VIDEOCONFERÊNCIA =====
+        async function enterVideoRoom() {
+            document.getElementById('current-room-name').textContent = currentRoom.name;
+            document.getElementById('current-room-code').textContent = currentRoom.room_code;
+            
+            showVideo();
+            await startCamera();
+            startPolling();
+            updateVideoGrid();
+            loadMessages();
+            loadParticipants();
+        }
+
+        async function startCamera() {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                });
+                
+                updateVideoGrid();
+                showNotification('Câmera iniciada com sucesso', 'success');
+                return true;
+            } catch (error) {
+                console.error('Erro ao acessar câmera:', error);
+                showNotification('Erro ao acessar câmera. Verifique as permissões.', 'error');
+                return false;
+            }
+        }
+
+        function stopCamera() {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localStream = null;
+            }
+        }
+
+        async function toggleCamera() {
+            cameraEnabled = !cameraEnabled;
+            const btn = document.getElementById('camera-btn');
+            
+            btn.classList.toggle('active', cameraEnabled);
+            btn.textContent = cameraEnabled ? '📹 Câmera' : '📹 Câmera (Desligada)';
+            
+            if (localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                if (videoTrack) {
+                    videoTrack.enabled = cameraEnabled;
+                }
+            }
+
+            // Atualiza status no servidor
+            await apiRequest('update_status', {
+                room_id: currentRoom.id,
+                user_id: currentUser.id,
+                camera_enabled: cameraEnabled ? 1 : 0,
+                mic_enabled: micEnabled ? 1 : 0
+            });
+
+            updateVideoGrid();
+            showNotification(`Câmera ${cameraEnabled ? 'ligada' : 'desligada'}`, 'success');
+        }
+
+        async function toggleMicrophone() {
+            micEnabled = !micEnabled;
+            const btn = document.getElementById('mic-btn');
+            
+            btn.classList.toggle('active', micEnabled);
+            btn.textContent = micEnabled ? '🎤 Microfone' : '🎤 Microfone (Desligado)';
+            
+            if (localStream) {
+                const audioTrack = localStream.getAudioTracks()[0];
+                if (audioTrack) {
+                    audioTrack.enabled = micEnabled;
+                }
+            }
+
+            // Atualiza status no servidor
+            await apiRequest('update_status', {
+                room_id: currentRoom.id,
+                user_id: currentUser.id,
+                camera_enabled: cameraEnabled ? 1 : 0,
+                mic_enabled: micEnabled ? 1 : 0
+            });
+
+            loadParticipants();
+            showNotification(`Microfone ${micEnabled ? 'ligado' : 'desligado'}`, 'success');
+        }
+
+        function updateVideoGrid() {
+            const videoGrid = document.getElementById('video-grid');
+            videoGrid.innerHTML = '';
+
+            // Vídeo do usuário atual
+            const userVideoContainer = document.createElement('div');
+            userVideoContainer.className = 'video-container';
+            
+            if (localStream && cameraEnabled) {
+                const video = document.createElement('video');
+                video.srcObject = localStream;
+                video.autoplay = true;
+                video.muted = true;
+                video.playsInline = true;
+                video.style.width = '100%';
+                video.style.height = '100%';
+                video.style.objectFit = 'cover';
+                video.style.borderRadius = '10px';
+                userVideoContainer.appendChild(video);
+            } else {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'video-placeholder';
+                placeholder.innerHTML = `
+                    📹 ${currentUser.name}<br>
+                    <small>${currentUser.university}</small><br>
+                    <small style="color: #ffcccc;">${cameraEnabled ? 'Carregando...' : 'Câmera Desligada'}</small>
+                `;
+                userVideoContainer.appendChild(placeholder);
+            }
+
+            const userLabel = document.createElement('div');
+            userLabel.className = 'video-label';
+            userLabel.textContent = 'Você';
+            userVideoContainer.appendChild(userLabel);
+
+            videoGrid.appendChild(userVideoContainer);
+        }
+
+        // ===== CHAT =====
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const result = await apiRequest('send_message', {
+                room_id: currentRoom.id,
+                user_id: currentUser.id,
+                message: message,
+                language: currentUser.language
+            });
+
+            if (result.success) {
+                input.value = '';
+                loadMessages();
+            } else {
+                showNotification('Erro ao enviar mensagem', 'error');
+            }
+        }
+
+        async function loadMessages() {
+            const result = await apiRequest('get_messages', {
+                room_id: currentRoom.id
+            });
+
+            if (result.success) {
+                displayMessages(result.messages);
+            }
+        }
+
+        function displayMessages(messages) {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = '';
+
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                
+                const translatedText = translateMessage(msg.message, msg.original_language, currentUser.language);
+                
+                messageDiv.innerHTML = `
+                    <div class="message-header">${msg.name} (${msg.university}) - ${formatTime(msg.sent_at)}</div>
+                    <div class="message-text">${translatedText}</div>
+                    ${translatedText !== msg.message ? `<div class="translation">Original: ${msg.message}</div>` : ''}
+                `;
+                chatMessages.appendChild(messageDiv);
+            });
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // ===== PARTICIPANTES =====
+        async function loadParticipants() {
+            const result = await apiRequest('get_participants', {
+                room_id: currentRoom.id
+            });
+
+            if (result.success) {
+                displayParticipants(result.participants);
+                updateVideoGridWithParticipants(result.participants);
+            }
+        }
+
+        function displayParticipants(participants) {
+            const container = document.getElementById('participants-container');
+            container.innerHTML = '';
+
+            participants.forEach(participant => {
+                const participantDiv = document.createElement('div');
+                participantDiv.className = 'participant';
+                participantDiv.innerHTML = `
+                    <div class="participant-avatar">${participant.name.charAt(0).toUpperCase()}</div>
+                    <div class="participant-info">
+                        <h4>${participant.name}</h4>
+                        <p>${participant.university}</p>
+                    </div>
+                    <div class="status-indicators">
+                        <div class="status-indicator ${participant.camera_enabled ? 'camera-on' : 'camera-off'}">📹</div>
+                        <div class="status-indicator ${participant.mic_enabled ? 'mic-on' : 'mic-off'}">🎤</div>
+                    </div>
+                `;
+                container.appendChild(participantDiv);
+            });
+        }
+
+        function updateVideoGridWithParticipants(participants) {
+            const videoGrid = document.getElementById('video-grid');
+            
+            // Remove vídeos de outros participantes (mantém o do usuário)
+            while (videoGrid.children.length > 1) {
+                videoGrid.removeChild(videoGrid.lastChild);
+            }
+
+            // Adiciona vídeos dos outros participantes
+            participants
+                .filter(p => p.user_id != currentUser.id)
+                .forEach(participant => {
+                    const videoContainer = document.createElement('div');
+                    videoContainer.className = 'video-container';
+                    
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'video-placeholder';
+                    placeholder.innerHTML = `
+                        📹 ${participant.name}<br>
+                        <small>${participant.university}</small><br>
+                        <small style="color: ${participant.camera_enabled ? '#ccffcc' : '#ffcccc'};">
+                            ${participant.camera_enabled ? 'Câmera Ligada' : 'Câmera Desligada'}
+                        </small>
+                    `;
+                    videoContainer.appendChild(placeholder);
+
+                    const label = document.createElement('div');
+                    label.className = 'video-label';
+                    label.textContent = participant.name;
+                    videoContainer.appendChild(label);
+
+                    videoGrid.appendChild(videoContainer);
+                });
+        }
+
+        // ===== TRADUÇÃO =====
+        function translateMessage(text, fromLang, toLang) {
+            if (fromLang === toLang) return text;
+
+            const translations = {
+                'pt-en': {
+                    'Olá': 'Hello',
+                    'Como está?': 'How are you?',
+                    'Bem-vindo': 'Welcome',
+                    'Obrigado': 'Thank you',
+                    'Oi pessoal': 'Hi everyone',
+                    'Tudo bem?': 'How is everything?',
+                    'Bom dia': 'Good morning',
+                    'Boa tarde': 'Good afternoon',
+                    'Boa noite': 'Good evening'
+                },
+                'en-pt': {
+                    'Hello': 'Olá',
+                    'How are you?': 'Como está?',
+                    'Welcome': 'Bem-vindo',
+                    'Thank you': 'Obrigado',
+                    'Hi everyone': 'Oi pessoal',
+                    'How is everything?': 'Tudo bem?',
+                    'Good morning': 'Bom dia',
+                    'Good afternoon': 'Boa tarde',
+                    'Good evening': 'Boa noite'
+                },
+                'es-pt': {
+                    'Hola': 'Olá',
+                    '¿Cómo estás?': 'Como está?',
+                    'Gracias': 'Obrigado',
+                    'Buenos días': 'Bom dia'
+                },
+                'fr-pt': {
+                    'Bonjour': 'Olá',
+                    'Comment allez-vous?': 'Como está?',
+                    'Merci': 'Obrigado',
+                    'Bonne journée': 'Bom dia'
+                }
+            };
+
+            const key = `${fromLang}-${toLang}`;
+            return translations[key] && translations[key][text] ? translations[key][text] : text;
+        }
+
+        // ===== POLLING PARA ATUALIZAÇÕES EM TEMPO REAL =====
+        function startPolling() {
+            // Atualiza mensagens a cada 2 segundos
+            chatPollingInterval = setInterval(loadMessages, 2000);
+            
+            // Atualiza participantes a cada 3 segundos
+            participantsPollingInterval = setInterval(loadParticipants, 3000);
+        }
+
+        function clearPolling() {
+            if (chatPollingInterval) {
+                clearInterval(chatPollingInterval);
+                chatPollingInterval = null;
+            }
+            if (participantsPollingInterval) {
+                clearInterval(participantsPollingInterval);
+                participantsPollingInterval = null;
+            }
+        }
+
+        // ===== FUNÇÕES UTILITÁRIAS =====
+        function formatTime(timestamp) {
+            return new Date(timestamp).toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 4000);
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Formulários
+            document.getElementById('setup-form').addEventListener('submit', handleSetup);
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            
+            // Botões de sala
+            document.getElementById('create-room-btn').addEventListener('click', createRoom);
+            document.getElementById('join-room-btn').addEventListener('click', joinRoom);
+            
+            // Chat
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99312cebc2144ebd',t:'MTc2MTIyMTg5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
